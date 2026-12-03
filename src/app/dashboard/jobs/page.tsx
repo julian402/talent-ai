@@ -19,7 +19,7 @@ export default async function JobsPage() {
       ) : (
         <ul className="mt-8 space-y-4">{jobs.map((job) => (
           <li key={job.id} className="rounded-2xl border border-blue-100 bg-white p-6 shadow-sm">
-            <div className="flex flex-wrap items-start justify-between gap-3"><h2 className="text-lg font-semibold">{job.title}</h2><span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold capitalize text-blue-700">{job.status}</span></div>
+            <div className="flex flex-wrap items-start justify-between gap-3"><h2 className="text-lg font-semibold"><Link href={`/dashboard/jobs/${job.id}`} className="hover:text-blue-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">{job.title}</Link></h2><span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold capitalize text-blue-700">{job.status}</span></div>
             <p className="mt-2 text-sm text-slate-500">{organizationNames.get(job.organization_id)}</p><p className="mt-3 whitespace-pre-wrap text-slate-600">{job.description}</p>
           </li>
         ))}</ul>
@@ -27,3 +27,4 @@ export default async function JobsPage() {
     </div>
   );
 }
+
