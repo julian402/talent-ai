@@ -1,0 +1,12 @@
+﻿begin;
+select plan(5);
+insert into auth.users (id, email) values ('30000000-0000-0000-0000-000000000001', 'owner@example.test');
+select ok(not has_function_privilege('anon', 'public.create_organization(text)', 'EXECUTE'), 'anonymous users cannot create organizations');
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '30000000-0000-0000-0000-000000000001', true);
+select lives_ok($$select public.create_organization('  Test workspace  ')$$, 'authenticated user can create an organization');
+select is((select name from public.organizations where name = 'Test workspace'), 'Test workspace', 'organization name is trimmed');
+select is((select role from public.memberships where user_id = '30000000-0000-0000-0000-000000000001'), 'owner', 'creator becomes owner');
+select throws_ok($$select public.create_organization('   ')$$, 'P0001', 'Organization name must contain between 1 and 200 characters', 'blank names are rejected');
+select * from finish();
+rollback;
